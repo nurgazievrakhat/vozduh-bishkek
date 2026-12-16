@@ -180,8 +180,9 @@ def main():
         if meteo_newest and len(meteo_pts) >= MIN_STATIONS:
             use = ("meteo", meteo, meteo_newest, meteo_pts)
     if use is None:
-        print("no usable data;", "; ".join(notes))
-        return 1
+        # too few fresh stations in both networks: keep the stored snapshot, don't fail the run
+        print("::warning::no usable data, keeping the stored snapshot;", "; ".join(notes))
+        return 0
 
     src, recs, newest, pts = use
     latest = {
